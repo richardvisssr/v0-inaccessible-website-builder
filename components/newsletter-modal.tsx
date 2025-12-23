@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 interface NewsletterModalProps {
   isOpen: boolean
@@ -10,13 +10,31 @@ interface NewsletterModalProps {
 export default function NewsletterModal({ isOpen, onClose }: NewsletterModalProps) {
   const [email, setEmail] = useState("")
 
+  useEffect(() => {
+    // No announcement to screen readers when opened
+    // No focus management
+    // No keyboard trap
+  }, [isOpen])
+
   if (!isOpen) return null
 
   return (
+    // ACCESSIBILITY ISSUES:
+    // - Missing role="dialog"
+    // - No aria-labelledby or aria-label
+    // - No aria-modal="true"
+    // - No keyboard trap management
+    // - Background content not marked aria-hidden
+    // - No announcement to screen readers when opened
     <div className="modal-overlay active" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose}>
-          ✕
+        {/* Close button without accessible name */}
+        <button
+          className="modal-close"
+          onClick={onClose}
+          // Missing aria-label - no accessible name
+        >
+          &times;
         </button>
 
         <h2 style={{ fontSize: "16px", color: "#a9a9a9", margin: "0 0 10px 0", fontWeight: "normal" }}>
@@ -30,21 +48,24 @@ export default function NewsletterModal({ isOpen, onClose }: NewsletterModalProp
         <form
           onSubmit={(e) => {
             e.preventDefault()
+            // No validation or feedback
             onClose()
           }}
         >
           <div className="form-group">
-            <label htmlFor="newsletter-email">
+            {/* Label exists but could be better associated */}
+            <label htmlFor="newsletter-email" style={{ color: "#a9a9a9", fontSize: "12px" }}>
               Email Address<span className="required-asterisk">*</span>
             </label>
 
             <input
               id="newsletter-email"
-              type="text"
+              type="text" // Should be type="email" but intentionally wrong
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               style={{ color: "#a9a9a9", fontSize: "13px" }}
+              // Missing aria-required, aria-invalid, etc.
             />
           </div>
 
@@ -60,6 +81,7 @@ export default function NewsletterModal({ isOpen, onClose }: NewsletterModalProp
               fontSize: "13px",
               marginTop: "10px",
             }}
+            // Missing aria-label or better accessible name
           >
             Subscribe
           </button>

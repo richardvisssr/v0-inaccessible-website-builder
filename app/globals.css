@@ -498,3 +498,36 @@ th {
   height: 1px;
   overflow: hidden;
 }
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: block !important;
+  }
+
+  .products-container {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero {
+    height: 250px !important;
+  }
+
+  .hero h1 {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}

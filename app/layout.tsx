@@ -19,7 +19,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    // Missing lang attribute - ACCESSIBILITY VIOLATION
+    <html>
       <body className={`font-sans antialiased`}>
         {children}
         <Analytics />
